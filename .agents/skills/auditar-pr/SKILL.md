@@ -2,6 +2,8 @@
 name: auditar-pr
 description: Revisão profunda de uma Pull Request, só leitura — confere o CI, audita o diff real da PR (impeccable audit, ponytail-review, code-review-spec, diagnosing-bugs) e entrega um relatório em PDF com apontamentos P0/P1/P2 e o parecer. Não altera código, não faz merge nem push. O relatório é sempre comentado na PR, inclusive em caso de aprovação. Uso — /auditar-pr <nº da PR>.
 argument-hint: <pr>
+model: opus-5-5
+effort: medium
 disable-model-invocation: true
 ---
 

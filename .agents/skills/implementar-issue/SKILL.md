@@ -24,7 +24,7 @@ Argumentos: `$ARGUMENTS` → 1º token = issue alvo (`#123` ou `123`); 2º (opci
 
 Chame a Skill `implement` com a issue (ela lê o ticket, usa `tdd` nos pontos acordados, roda typecheck e testes e comita). Se build, teste ou runtime falharem e a causa não for óbvia, chame `diagnosing-bugs` antes de insistir.
 
-Commits em Conventional Commits, atômicos, na branch do ticket.
+Commits em Conventional Commits, atômicos, na branch do ticket. **Todo commit termina com `Refs #<issue>`**: é por isso que o `/publicar-pr` junta as issues da pilha numa PR só.
 
 ## 4. Fechar a estação
 

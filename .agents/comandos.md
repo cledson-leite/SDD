@@ -12,7 +12,7 @@ Só os comandos que **você** precisa chamar à mão. As demais skills (`wayfind
 | 3 | Para cada ticket, na ordem do grafo | `/implementar-issue` | `<issue> [base]` |
 | 4 | Ticket (ou grupo) implementado | `/gate-qualidade` | `[base]` |
 | 5 | Grupo com UI, antes da PR | `/roteiro-teste-local` | `[base]` |
-| 6 | Antes de subir | você: `git push` e abrir a PR | |
+| 6 | Gate e teste local feitos | `/publicar-pr` | `[base]` |
 | 7 | PR aberta | `/auditar-pr` | `<nº da PR>` |
 | 8a | Auditoria aprovou | `/aprovar-pr` | `[nº da PR]` |
 | 8b | Auditoria pediu alterações | `/revisar-pr`, depois `/auditar-pr` de novo | `<pdf> [pr]` |
@@ -21,7 +21,7 @@ Só os comandos que **você** precisa chamar à mão. As demais skills (`wayfind
 | 11 | Promoção feita e E2E Preview verde | `/roteiro-teste-homolog` | `<nº da PR de promoção>` |
 | M | Depois de mudar algo em `.claude/` | `node .agents/scripts/sincronizar-agents.mjs` | `[--verificar]` |
 
-Regra geral: nenhum comando faz `git push`, merge sem ordem sua, nem deploy. O hook `pedir-push.mjs` pede a sua confirmação em todo `git push`. Quem aprova o merge é só o `/aprovar-pr`.
+Regra geral: só o `/publicar-pr` faz `git push` (um, da branch do topo, e só com a sua confirmação); nenhum comando faz merge sem ordem sua nem deploy. O hook `pedir-push.mjs` pede a sua confirmação em todo `git push`. Quem aprova o merge é só o `/aprovar-pr`.
 
 ---
 
@@ -69,9 +69,12 @@ Regra geral: nenhum comando faz `git push`, merge sem ordem sua, nem deploy. O h
 - **Como:** `[base]` como no gate. Ele lê o diff e as issues e entrega um PDF em `Downloads` com: `git switch`, `yarn install`, `npx supabase start`, `npx supabase db reset`, o `.env.local`, `yarn dev`, os logins do seed, os dados exatos a cadastrar (documentos válidos, arquivos), os SQLs e `curl` que simulam o que vem de fora, os passos com resultado esperado e como voltar ao zero.
 - **Você faz:** o teste. Falhou algo, volte ao passo 3 ou 4.
 
-## 6. Você: `git push` e abrir a PR
+## 6. `/publicar-pr [base]`
 
-Reúna o grupo de issues numa PR. O push pede a sua confirmação (hook). Nenhuma skill faz isto por você.
+- **Para quê:** subir a pilha de branches de um grupo de tickets numa **PR só**.
+- **Quando:** depois do `/gate-qualidade` e, se houver UI, do `/roteiro-teste-local`.
+- **Como:** na branch do topo da pilha. `[base]` padrão é `develop` (o `/aprovar-pr` só mergeia nela). Commita o que sobrou (com a sua confirmação), junta as issues citadas (`Refs #n`) nos commits da pilha, faz o push (o hook pede a sua confirmação) e abre a PR com `Closes #n` de cada issue, **atribuída a você**, com o diagrama da pilha (Mermaid) no corpo. Branches intermediárias ficam só locais.
+- **Saída:** URL da PR. Não faz merge nem `--force`. Próximo: `/auditar-pr <nº>`.
 
 ## 7. `/auditar-pr <nº da PR>`
 

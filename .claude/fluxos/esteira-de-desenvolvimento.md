@@ -11,7 +11,7 @@ Cada estação é uma skill de entrada manual. O que passa de uma para a outra s
 | 3 | `/implementar-issue <n> [base]` | branch empilhada, TDD, commits | `implement` (`tdd`), `diagnosing-bugs` | commitado, `tsc`, lint e testes verdes |
 | 4 | `/gate-qualidade [base]` | laço de revisão sobre o diff | `impeccable audit`, `ponytail-review`, `code-review-spec`, `retro` | zero apontamentos novos em cada etapa |
 
-**Antes de subir a PR:** se o grupo de issues tem UI, `/roteiro-teste-local` gera o roteiro de teste manual em PDF (ver `teste-manual.md`). Sem UI, dispensa.
+**Antes de subir a PR:** se o grupo de issues tem UI, `/roteiro-teste-local` gera o roteiro de teste manual em PDF (ver `teste-manual.md`). Sem UI, dispensa. Depois, `/publicar-pr` sobe a pilha numa PR só (push com a sua confirmação, `Closes` de cada issue, atribuída a você, diagrama da pilha no corpo). Fica fora das estações 1–4, que nunca fazem push.
 
 ## Decisões
 - **Branch por ticket, empilhada** (sem branch de integração nem `implement-spec`).

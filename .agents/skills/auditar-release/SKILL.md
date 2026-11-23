@@ -1,6 +1,8 @@
 ---
 name: auditar-release
 description: Auditoria da develop como release candidate antes de promover à homologação — sincroniza e confere o CI, consolida migrations e seeds, limpa comentários, confere a conformidade com as issues do ciclo, segredos e variáveis de ambiente, roda o gate de qualidade e entrega um PDF de prontidão (PRONTA PARA HOMOLOGAÇÃO ou BLOQUEADA). Corrige em uma branch release/auditoria-<data>; não faz push nem deploy. Uso — /auditar-release.
+model: claude-fable-5-2
+effort: medium
 disable-model-invocation: true
 ---
 

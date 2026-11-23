@@ -2,6 +2,8 @@
 name: esteira-planejar
 description: Estação 2 da esteira de desenvolvimento — fatia a spec em tickets verticais (to-tickets) já separados em backend e frontend onde a fatia cruza as duas, triageia (triage) e marca a frente de cada um (frente:frontend ou frente:backend). Uso — /esteira-planejar <nº da spec>.
 argument-hint: <spec>
+model: opus-5-5
+effort: medium
 disable-model-invocation: true
 ---
 
