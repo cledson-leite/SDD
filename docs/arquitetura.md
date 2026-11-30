@@ -515,6 +515,22 @@ src/
 - Aliases do `components.json` (Anexo C) apontam o shadcn para `presentation/`.
 - Edição de arquivos do `ui/` é permitida para adicionar variantes (cva) ou ajustar tokens; toda edição é deliberada e registrada no PR, para não ser perdida em um `shadcn add` posterior.
 
+#### 4.4.1 Ferramentas de UI: quem faz o quê
+
+Ao construir ou alterar UI, as ferramentas trabalham juntas, cada uma no seu papel; nenhuma substitui a arquitetura das seções 4.3 e 4.4.
+
+| Ferramenta | Papel | Quando |
+|---|---|---|
+| `design-taste-frontend` | Referência de gosto e direção visual (copy, sistema único, hierarquia, movimento discreto, anti-"cara de IA") | Antes de desenhar: define a direção da tela |
+| `impeccable` | Contrato de design e qualidade (`init`/`shape`, `polish`, `audit`) | Direção no início; `audit` no `/gate-qualidade` |
+| **shadcn/ui** | Base de componentes, instalada pelo CLI em `presentation/components/ui/` | Primeiro: confira o registry antes de criar qualquer coisa |
+| **React Bits** ([docs](https://reactbits.dev/get-started/introduction)) | Efeitos e componentes animados (texto, fundos, interações), via registry do shadcn | Só quando a direção pede movimento; nunca como base de UI |
+
+- **React Bits**: `npx shadcn@latest add @react-bits/<Componente>-TS-TW` (usar sempre a variante **TS-TW**: TypeScript + Tailwind). O arquivo cai em `ui/` como código de terceiro: vale a regra de não envolver com wrapper, e o uso fica em atoms/molecules/organisms. Dependências (gsap, motion, three, ogl) são instaladas conforme a aba Code do componente; as docs não dizem se o componente já traz `'use client'`, então confira o arquivo gerado. Licença MIT + Commons Clause: uso livre no produto, sem redistribuir os componentes em si.
+- **Ordem de decisão** para qualquer elemento: (1) existe no shadcn? use; (2) é composição? molecule/organism; (3) efeito animado pedido pela direção? React Bits; (4) só então atom novo.
+- **Orçamento de movimento**: no máximo um ou dois efeitos React Bits por tela, respeitando `prefers-reduced-motion`; efeito pesado (shader, three/ogl) só com justificativa na spec.
+- Tokens e tema vêm do `globals.css`; as skills de design não introduzem cores, fontes ou espaçamentos fora dele.
+
 ### 4.5 `layout.tsx` e `page.tsx` × Atomic Design
 
 São conceitos diferentes com nomes parecidos:

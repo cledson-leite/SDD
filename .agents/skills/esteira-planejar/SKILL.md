@@ -20,6 +20,7 @@ Leia a spec (`gh issue view`) e chame a Skill `to-tickets`, com a regra de corte
 
 Regras:
 - Fatia que toca só uma frente (ex.: anonimização de dados sem tela, runbook de backup) vira **um** ticket, só daquela frente. Não invente o par vazio.
+- **Ticket frontend** (ou qualquer ticket que crie/altere UI): consulte antes `docs/arquitetura.md` seção 4.4.1 e a skill `design-taste-frontend`, e escreva no corpo do ticket a direção visual, os componentes shadcn a reaproveitar, o nível Atomic de cada peça e, se a direção pedir movimento, o efeito React Bits (≤ 2 por tela).
 - O corpo de cada ticket cita o ticket par (`#<nº>`) e a fatia de origem, para o par não se perder.
 - Bloqueios: backend bloqueado pelo backend das dependências; frontend bloqueado pelo backend par e pelo frontend das dependências. O backend de fatias independentes segue em paralelo.
 - Cada ticket continua sendo uma entrega verificável sozinha e cabe em um contexto de implementação.

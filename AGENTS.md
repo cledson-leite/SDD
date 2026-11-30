@@ -2,6 +2,10 @@
 
 Responda sempre em português do Brasil (pt-BR), independentemente do idioma dos comandos ou dos arquivos de código.
 
+# UI
+
+Ao construir ou alterar UI, use `design-taste-frontend` (direção visual) junto com `impeccable` (contrato e auditoria), shadcn/ui (base) e React Bits (efeitos animados, só quando a direção pedir), sempre dentro do Atomic Design e da arquitetura de frontend. Regras e ordem de decisão em `docs/arquitetura.md`, seção 4.4.1.
+
 # Graphify (grafo de conhecimento do código)
 
 Vale para qualquer assistente (Claude Code, Codex, Antigravity, Gemini CLI, Cursor etc.). Quando `graphify-out/graph.json` existir:
